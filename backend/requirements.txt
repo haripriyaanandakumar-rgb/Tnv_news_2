@@ -1,0 +1,28 @@
+# Web framework & ASGI server
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+python-multipart>=0.0.17
+
+# Settings & validation
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+email-validator>=2.2.0
+
+# Database & migrations (used starting Step 2)
+sqlalchemy[asyncio]>=2.0.36,<3.0.0
+alembic>=1.14.0,<2.0.0
+asyncpg>=0.30.0
+psycopg[binary]>=3.2.0
+
+# Security & JWT (used starting Step 3)
+pyjwt>=2.9.0,<3.0.0
+pwdlib[argon2]>=0.2.1
+
+# Supabase Storage client & E-Paper PDF inspection
+supabase>=2.34.1
+pypdf>=5.0.0
+
+# Testing & HTTP client
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+httpx>=0.27.0

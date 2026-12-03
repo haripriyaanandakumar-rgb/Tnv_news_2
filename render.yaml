@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: tnv-news-api-temp
+    runtime: python
+    rootDir: backend
+    plan: free
+    autoDeploy: false
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: "TNV News API"
+      - key: APP_VERSION
+        value: "1.0.0"
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: CORS_ORIGINS
+        value: "https://tnv-news.haripriyaanand24.workers.dev"
+      - key: TRUST_PROXY_HEADERS
+        value: "false"
+      - key: TRUSTED_PROXY_HOSTS
+        value: '["127.0.0.1","::1"]'
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_ISSUER
+        value: tnv-news-api
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: SUPABASE_MEDIA_BUCKET
+        value: tnv-media
+      - key: SUPABASE_MEDIA_BUCKET_PUBLIC
+        value: "false"
+      - key: SUPABASE_EPAPER_BUCKET
+        value: tnv-epaper
+      - key: SUPABASE_EPAPER_BUCKET_PUBLIC
+        value: "false"
+      - key: SUPABASE_SIGNED_URL_EXPIRES_SECONDS
+        value: "3600"
+      - key: SMTP_ENABLED
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_SYNC
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: API_BASE_URL
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
